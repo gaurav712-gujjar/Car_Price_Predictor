@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block extra_css %}
+<style>
+  .contact-wrap { max-width:960px; margin:0 auto; padding:50px 24px 60px; display:grid; grid-template-columns:1fr 1.4fr; gap:32px; align-items:start; }
+  @media(max-width:700px){ .contact-wrap{ grid-template-columns:1fr; } }
+
+  .contact-info h2 { font-size:1.8rem; font-weight:800; line-height:1.25; margin-bottom:12px; background:linear-gradient(135deg,#e2e8f0,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .contact-info p  { color:var(--muted); line-height:1.7; font-size:.95rem; }
+
+  .info-items { margin-top:28px; display:flex; flex-direction:column; gap:16px; }
+  .info-item  { display:flex; align-items:flex-start; gap:14px; }
+  .info-icon  { width:42px; height:42px; background:linear-gradient(135deg,#6c63ff22,#a78bfa22); border:1px solid #6c63ff44; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.1rem; }
+  .info-item  h4  { font-size:.88rem; font-weight:700; color:var(--accent2); text-transform:uppercase; letter-spacing:.4px; }
+  .info-item  p   { font-size:.9rem; color:var(--muted); margin-top:2px; }
+
+  .contact-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:32px; }
+  .contact-card h3 { font-size:1.1rem; font-weight:700; color:var(--accent2); text-transform:uppercase; letter-spacing:.5px; margin-bottom:22px; }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:480px){ .form-row{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-wrap">
+
+  <!-- LEFT INFO -->
+  <div class="contact-info">
+    <h2>Get in Touch With Us</h2>
+    <p>Have a question, feedback, or just want to say hello? Fill in the form and our team will get back to you as soon as possible.</p>
+
+    <div class="info-items">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Our Office</h4>
+          <p>123 Auto Street, Mumbai, India</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div>
+          <h4>Email Us</h4>
+          <p>support@carval.in</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Call Us</h4>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="contact-card">
+    <h3>📬 Send a Message</h3>
+
+    <form method="POST" action="{{ url_for('contact') }}">
+      <div class="form-row">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="John Doe"
+            value="{{ session.user_name if session.user_name else '' }}" required/>
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com"
+            value="{{ session.user_email if session.user_email else '' }}" required/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Subject</label>
+        <input type="text" name="subject" placeholder="How can we help?" required/>
+      </div>
+
+      <div class="field">
+        <label>Message</label>
+        <textarea name="message" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">🚀 Send Message</button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}]
